@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI CALCULATOR</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+   <main>
+    <div class="result-container">
+        <p id="result"></p>
+    </div>
+    <label id="width-label" for="">Width(kg)</label>
+    <input id="width" type="number" min="0" step="0.1" placeholder="e.g.65"><br>
+
+    <label id="height-label" for="">Height(m)</label>
+    <input id="height"type="number" min="0" step="0.1" placeholder="e.g.1.75"><br>
+    <button id="btn">Calculate BMI</button>
+    <script>
+        const width=document.getElementById("width");
+        const h=document.getElementById("height");
+        const result=document.getElementById("result");
+        const btn= document.getElementById("btn")
+          btn.addEventListener("click",function(){ 
+            if (width.value==='',height.value===''){
+                result.textContent=("please enter both height and width!");
+                result.style="color:red;";
+            }else{
+                const h= Number(height.value);
+                const w= Number(width.value);
+
+                const bmi=w/(h*h);
+                if(bmi< 18.5){
+                    message = "underweight";
+                }else if (bmi< 18.5 && bmi < 24.9){
+                    message = "Normal"
+                   
+                }else if (bmi< 25 && bmi < 29.9){
+                    message = "Overweight";
+                }else{
+                    message = "Obese";
+                }
+                result.textContent=("Your Bmi is "+ bmi.toFixed(2) +message );
+                result.style="margin-left:40px; margin-top:30px;";
+               }
+        });
+    </script>
+   </main> 
+</body>
+</html>
